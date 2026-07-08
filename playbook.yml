@@ -1,0 +1,29 @@
+---
+- name: Automatizacion ITLA - Practica 8
+  hosts: servidores
+  become: yes
+  tasks:
+    - name: Actualizar paquetes APT
+      apt:
+        update_cache: yes
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+
+    - name: Crear carpeta app
+      file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+
+    - name: Crear archivo hola.txt
+      copy:
+        content: "Tarea de Electiva Dos completada"
+        dest: /home/itla/app/hola.txt
+
+    - name: Instalar htop y cowsay
+      apt:
+        name: [htop, cowsay]
+        state: present
